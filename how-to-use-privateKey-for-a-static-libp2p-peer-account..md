@@ -5,7 +5,29 @@
 * you need to save it in local, localstorage for browser app, secure key in file for node.js
 * re-use the private key to generate a private key for libp2p peer.
 
-[https://github.com/Strernd/libp2p-example/blob/master/src/createNode.ts](https://github.com/Strernd/libp2p-example/blob/master/src/createNode.ts) <- good reference
+[https://github.com/Strernd/libp2p-example/blob/master/src/createNode.ts](https://github.com/Strernd/libp2p-example/blob/master/src/createNode.ts) <- a good reference to save in a file. but libp2p version is too old.
+
+* createNode.ts
+```
+export async function createPeerId(filename: string) {
+  const id = ((await PeerId.create({
+    bits: 2048,
+    keyType: "rsa",
+  } as any)) as unknown) as PeerId;
+  fs.writeFileSync(filename, JSON.stringify(id.toJSON()));
+}
+
+```
+
+* generateNode.ts
+```
+import { createPeerId } from "./createNode";
+
+const fileAdd = process.env.FILEADD;
+const filename = `./peerId${fileAdd}.json`;
+
+createPeerId(filename);
+```
 ## example
 
 ### to get a fixed peerId
