@@ -5,6 +5,7 @@
 * you need to save it in local, localstorage for browser app, secure key in file for node.js
 * re-use the private key to generate a private key for libp2p peer.
 
+[https://github.com/Strernd/libp2p-example/blob/master/src/createNode.ts](https://github.com/Strernd/libp2p-example/blob/master/src/createNode.ts) <- good reference
 ## example
 
 ### to get a fixed peerId
