@@ -7,7 +7,7 @@
 
 [https://github.com/Strernd/libp2p-example/blob/master/src/createNode.ts](https://github.com/Strernd/libp2p-example/blob/master/src/createNode.ts) <- a good reference to save in a file. but libp2p version is too old.
 
-* createNode.ts
+* createNode.ts (where keyType can be 'Ed25519', 'rsa')
 ```
 export async function createPeerId(filename: string) {
   const id = ((await PeerId.create({
