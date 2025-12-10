@@ -5,7 +5,14 @@
 * you need to save it in local, localstorage for browser app, secure key in file for node.js
 * re-use the private key to generate a private key for libp2p peer.
 
-### example
+## example
+
+### to get a fixed peerId
+```
+const peerId = await getPeerId();
+```
+
+### the options
 ```
 const node = await createLibp2p({
     privateKey: peerId,
@@ -36,4 +43,47 @@ const node = await createLibp2p({
     },
   })
 
+```
+
+### the getPeerId() function
+
+```
+import { peerIdFromString } from '@libp2p/peer-id'
+
+export async function getPeerId() {
+const peer = peerIdFromString('k51qzi5uqu5dkwkqm42v9j9kqcam2jiuvloi16g72i4i4amoo2m8u3ol3mqu6s')
+//await savePeerId(peer)
+
+  const libp2pGeneratedPrivateKey = await generateKeyPair('Ed25519')
+console.log(libp2pGeneratedPrivateKey)
+const    privateKey = encodePrivateKey(libp2pGeneratedPrivateKey)
+    console.log(privateKey)
+// await fs.writeFile('peer-ok.json', privateKey)
+
+ // console.log('✅ Saved key to peer-ok.json')
+
+const data = await fs.readFile('peer-ok.json', 'utf8')
+console.log(data)
+const original = decodePrivateKey(data)
+console.log(original)
+	return original;
+}
+```
+
+### how to savePeerId() as a file
+
+```
+export async function savePeerId(peerId, filePath = 'peer-id.json') {
+console.log(peerId)
+  const proto = privateKeyToProtobuf(peerId.privKey) // Uint8Array
+  const output = {
+    id: peerId.toString(),                     // base58 string
+    type: 'Ed25519',
+    privateKey: Buffer.from(proto).toString('base64'),
+    publicKey: Buffer.from(peerId.pubKey.bytes).toString('base64')
+  }
+
+  await fs.writeFile(filePath, JSON.stringify(output, null, 2))
+  console.log('✅ PeerId saved to', filePath)
+}
 ```
