@@ -1,0 +1,1 @@
+[https://github.com/ipfs/js-ipfs/blob/master/packages/ipfs-core-config/src/config.js](https://github.com/ipfs/js-ipfs/blob/master/packages/ipfs-core-config/src/config.js)
