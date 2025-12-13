@@ -1,4 +1,8 @@
-Good browser test example from js-libp2p-example-webrtc-private-to-public (js-libp2p-examples)
+[https://www.npmjs.com/package/test-ipfs-example](https://www.npmjs.com/package/test-ipfs-example)
+
+
+* Good browser test example from js-libp2p-example-webrtc-private-to-public (js-libp2p-examples)
+
 
 ```
 import { spawn } from 'child_process'
@@ -87,4 +91,57 @@ test.describe('connect private to public node', () => {
   })
 })
 
+```
+
+* node test
+```
+import { waitForOutput } from 'test-ipfs-example/node'
+
+await waitForOutput('the output to expect', 'path/to/example.js')
+```
+Run it from your package.json
+```
+{
+  "scripts": {
+    "test": "test-node-example ./my-test.spec.js"
+  }
+}
+```
+
+* simple browser test
+
+```
+import { setup, expect } from 'test-ipfs-example/browser'
+
+const test = setup({
+  // optionally configure server(s) - if omitted one will be created listening
+  // on a random high port that serves the contents of the `dist` folder in
+  // the root of the example
+  servers: [{
+    port: 0,
+    host: '127.0.0.1',
+    path: 'dist'
+  }]
+})
+
+test.describe('test a browser app', () => {
+  test.beforeEach(async ({ servers, page }) => {
+    await page.goto(servers[0].url)
+  })
+
+  test('should have browser success', async ({ page }) => {
+    // make some playwright assertions here
+    await page.waitForSelector('#app')
+    const connections = await page.textContent('#app')
+    expect(connections).toContain('hello world')
+  })
+})
+```
+Run it from your package.json
+```
+{
+  "scripts": {
+    "test": "test-browser-example ./my-test.spec.js"
+  }
+}
 ```
