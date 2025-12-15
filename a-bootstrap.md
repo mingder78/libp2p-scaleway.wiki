@@ -16,3 +16,10 @@ usually runs:
 
 - (often) Relay
 ```
+
+---
+```
+does NOT act as a message hub
+
+A bootstrap peer is not a server, not a coordinator, and not special at protocol level.
+```
